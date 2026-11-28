@@ -1,52 +1,46 @@
 import { Link } from "react-router-dom";
-import { Input } from "../components/Input";
-import { Button } from "../components/Button";
-import { useRegisterController } from "./useRegisterController";
+import { Input } from "../../components/Input";
+import { Button } from "../../components/Button";
+import { useLoginController } from "./useLoginController";
 
-export function Register() {
-  const { register, handleSubmit, errors } = useRegisterController();
+export function Login() {
+  const { handleSubmit, register, errors } = useLoginController();
 
   return (
     <>
       <header className="flex flex-col items-center gap-4 text-center">
         <h1 className="text-2xl font-bold tracking-[-1px] text-gray-900">
-          Crie sua conta
+          Entre em sua conta
         </h1>
 
         <p className="space-x-2">
           <span className="tracking-[-0.5px] text-gray-700">
-            Já possui uma conta?
+            Novo por aqui?
           </span>
           <Link
-            to="/login"
+            to="/register"
             className="font-medium tracking-[-0.5px] text-teal-900"
           >
-            Entre em sua conta
+            Crie uma conta
           </Link>
         </p>
       </header>
 
       <form onSubmit={handleSubmit} className="mt-[60px] flex flex-col gap-4">
         <Input
-          placeholder="Nome"
-          {...register("name")}
-          error={errors.name?.message}
-        />
-        <Input
+          {...register("email")}
           type="email"
           placeholder="E-mail"
-          {...register("email")}
           error={errors.email?.message}
         />
         <Input
+          {...register("password")}
           type="password"
           placeholder="Senha"
-          {...register("password")}
           error={errors.password?.message}
         />
-
         <Button type="submit" className="mt-2">
-          Criar conta
+          Entrar
         </Button>
       </form>
     </>

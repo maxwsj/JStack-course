@@ -2,9 +2,9 @@ import { Routes, Route, BrowserRouter } from "react-router-dom";
 
 import { AuthGuard } from "./AuthGuard";
 import { AuthLayout } from "../view/Layouts/AuthLayout";
-import { Login } from "../view/Login";
-import { Register } from "../view/Register";
-import { Dashboard } from "../view/Dashboard";
+import { Login } from "../view/pages/Login";
+import { Register } from "../view/pages/Register";
+import { Dashboard } from "../view/pages/Dashboard";
 
 export function Router() {
   return (

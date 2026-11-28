@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import httpClient from "../../app/services/HttpClient";
+import httpClient from "../../../app/services/httpClient";
 
 const schema = z.object({
   email: z
