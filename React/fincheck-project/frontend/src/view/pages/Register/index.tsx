@@ -4,7 +4,7 @@ import { Button } from "../../components/Button";
 import { useRegisterController } from "./useRegisterController";
 
 export function Register() {
-  const { register, handleSubmit, errors } = useRegisterController();
+  const { register, handleSubmit, errors, isLoading } = useRegisterController();
 
   return (
     <>
@@ -45,7 +45,7 @@ export function Register() {
           error={errors.password?.message}
         />
 
-        <Button type="submit" className="mt-2">
+        <Button type="submit" className="mt-2" isLoading={isLoading}>
           Criar conta
         </Button>
       </form>
