@@ -1,4 +1,6 @@
 import { useForm } from "react-hook-form";
+import { useContext } from "react";
+import { AuthContext } from "../../../app/contexts/AuthContext";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { authService } from "../../../app/services/authService";
@@ -34,9 +36,12 @@ export function useLoginController() {
     },
   });
 
+  const { signin } = useContext(AuthContext);
+
   const handleSubmit = hookFormSubmit(async (data) => {
     try {
-      await mutateAsync(data);
+      const { accessToken } = await mutateAsync(data);
+      signin(accessToken);
     } catch {
       toast.error("Credenciais inválidas!");
     }
